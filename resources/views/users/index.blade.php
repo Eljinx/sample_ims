@@ -52,22 +52,24 @@
                             View
                         </a>
 
-                        {{-- Edit --}}
-                        <a href="{{ route('users.edit', $user->id) }}"
-                           class="px-3 py-1 text-sm font-medium text-white bg-[#006000] rounded hover:bg-[#005000] transition">
-                            Edit
-                        </a>
+                        @role('Super Admin')
+                            {{-- Edit --}}
+                            <a href="{{ route('users.edit', $user->id) }}"
+                            class="px-3 py-1 text-sm font-medium text-white bg-[#006000] rounded hover:bg-[#005000] transition">
+                                Edit
+                            </a>
 
-                        {{-- Delete --}}
-                        <form action="{{ route('users.destroy', $user->id) }}" method="POST" class="inline-block">
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit"
-                                    onclick="return confirm('Are you sure you want to delete this user?')"
-                                    class="px-3 py-1 text-sm font-medium text-white bg-red-600 rounded hover:bg-red-700 transition">
-                                Delete
-                            </button>
-                        </form>
+                            {{-- Delete --}}
+                            <form action="{{ route('users.destroy', $user->id) }}" method="POST" class="inline-block">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit"
+                                        onclick="return confirm('Are you sure you want to delete this user?')"
+                                        class="px-3 py-1 text-sm font-medium text-white bg-red-600 rounded hover:bg-red-700 transition">
+                                    Delete
+                                </button>
+                            </form>
+                        @endrole
 
                     </td>
                 </tr>

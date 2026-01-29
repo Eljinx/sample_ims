@@ -3,7 +3,7 @@
     {{-- App Name --}}
     <div class="h-16 flex items-center px-6 border-b border-gray-200">
         <span class="text-lg font-semibold text-gray-800">
-            {{ config('app.name') }}
+            {{ config('app.name') }} {{ auth()->user()->getRoleNames()->first() }}
         </span>
     </div>
 
@@ -27,16 +27,16 @@
                 : 'text-gray-700 hover:bg-gray-100' }}">
             User
         </a>
-
-        {{-- Roles & Permissions --}}
-        <a href="{{ route('rolesandpermissions') }}"
-           class="block px-4 py-2 rounded-lg text-sm transition
-           {{ request()->routeIs('rolesandpermissions') 
-                ? 'font-semibold bg-green-50 text-[#006000]' 
-                : 'text-gray-700 hover:bg-gray-100' }}">
-            Roles & Permissions
-        </a>
-
+        @role('Super Admin')
+            {{-- Roles & Permissions --}}
+            <a href="{{ route('rolesandpermissions') }}"
+            class="block px-4 py-2 rounded-lg text-sm transition
+            {{ request()->routeIs('rolesandpermissions') 
+                    ? 'font-semibold bg-green-50 text-[#006000]' 
+                    : 'text-gray-700 hover:bg-gray-100' }}">
+                Roles & Permissions
+            </a>
+        @endrole
     </nav>
 
     {{-- Logout --}}

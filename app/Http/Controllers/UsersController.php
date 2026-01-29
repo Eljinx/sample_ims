@@ -14,6 +14,10 @@ class UsersController extends Controller
      */
     public function index()
     {
+        if(!auth()->user()->can('view users')) {
+            abort(403, 'Unauthorized action.');
+        }
+
         $users = User::paginate(10);
         return view('users.index', compact('users'));
     }

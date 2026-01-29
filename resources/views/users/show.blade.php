@@ -27,29 +27,31 @@
 
         <div class="mb-4">
             <h2 class="text-gray-500 font-semibold">Roles</h2>
-            {{-- <p class="text-gray-800 text-lg">{{ $user->roles->pluck('name')->join(', ') }}</p> --}}
+            <p class="text-gray-800 text-lg">{{ $user->roles->pluck('name')->join(', ') }}</p>
         </div>
 
-        {{-- Action Buttons --}}
-        <div class="mt-6 flex space-x-3">
+        @role('Super Admin')
+            {{-- Action Buttons --}}
+            <div class="mt-6 flex space-x-3">
 
-            {{-- Edit --}}
-            <a href="{{ route('users.edit', $user->id) }}"
-               class="px-4 py-2 bg-[#006000] text-white font-semibold rounded-lg shadow hover:bg-[#005000] transition">
-                Edit
-            </a>
+                {{-- Edit --}}
+                <a href="{{ route('users.edit', $user->id) }}"
+                class="px-4 py-2 bg-[#006000] text-white font-semibold rounded-lg shadow hover:bg-[#005000] transition">
+                    Edit
+                </a>
 
-            {{-- Delete --}}
-            <form action="{{ route('users.destroy', $user->id) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this user?');">
-                @csrf
-                @method('DELETE')
-                <button type="submit"
-                        class="px-4 py-2 bg-red-600 text-white font-semibold rounded-lg shadow hover:bg-red-700 transition">
-                    Delete
-                </button>
-            </form>
+                {{-- Delete --}}
+                <form action="{{ route('users.destroy', $user->id) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this user?');">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit"
+                            class="px-4 py-2 bg-red-600 text-white font-semibold rounded-lg shadow hover:bg-red-700 transition">
+                        Delete
+                    </button>
+                </form>
 
-        </div>
+            </div>
+        @endrole
 
     </div>
 
